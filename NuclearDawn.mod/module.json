@@ -1,0 +1,20 @@
+{
+  "id":"nuclear-dawn","name":"Nuclear Dawn Dedicated Server","version":"1.1.0","author":"Shenniko","description":"WindowsGSH module for installing, configuring, and running a Nuclear Dawn Source server.","url":"https://github.com/WindowsGSH/WindowsGSH.NuclearDawn","homepage":"https://steamdb.info/app/111710/config/","repository":"https://github.com/WindowsGSH/WindowsGSH.NuclearDawn","sourceUrl":"https://github.com/WindowsGSH/WindowsGSH.NuclearDawn","color":"#1E8449","moduleApiVersion":"1.0","minimumWindowsGshVersion":"0.1.0","type":"csharp","entry":"WindowsGSH.Modules.NuclearDawn.NuclearDawnModule",
+  "steam":{"appId":"111710","anonymous":true,"validate":true},"entryPoints":{"start":"ndsrv.exe","processName":"ndsrv"},
+  "runtime":{"allowsEmbeddedConsole":true,"consoleStrategy":"Redirected","portIncrements":1,"queryProtocol":"process","defaultArguments":"-console -steam -game nucleardawn -ip {quote:network.ip} -port {network.port} +maxplayers {server.maxPlayers} +map {quote:server.map} {server.additionalArguments}","stop":{"strategy":"consoleCommands","commands":["quit"],"waitMilliseconds":15000,"killAfterTimeout":true}},
+  "capabilities":{"directConnection":true,"consoleCommands":false,"supportsQuery":true,"supportsRcon":false},
+  "configFields":[
+    {"key":"server.name","label":"Server Name","type":"Text","defaultValue":"Nuclear Dawn Dedicated Server","required":true,"group":"Server"},
+    {"key":"server.password","label":"Join Password","type":"Password","defaultValue":"","group":"Security"},
+    {"key":"server.map","label":"Start Map","type":"Text","defaultValue":"downtown","required":true,"group":"Server"},
+    {"key":"server.maxPlayers","label":"Max Players","type":"Number","defaultValue":32,"minimum":1,"maximum":32,"group":"Server"},
+    {"key":"network.ip","label":"Bind IP","type":"Text","defaultValue":"0.0.0.0","group":"Network"},
+    {"key":"network.port","label":"Shared Game, A2S, and RCON Port","type":"Port","defaultValue":27015,"required":true,"minimum":1,"maximum":65535,"group":"Network"},
+    {"key":"rcon.password","label":"Source RCON Password","type":"Password","defaultValue":"","group":"Administration","description":"Configures Source RCON. WindowsGSH does not currently send it for this module; keep it private."},
+    {"key":"server.region","label":"Server Region","type":"Select","defaultValue":"-1","group":"Server","options":["-1","0","1","2","3","4","5","6","7"]},
+    {"key":"server.bots","label":"Bot Quota","type":"Number","defaultValue":0,"minimum":0,"maximum":32,"group":"Gameplay"},
+    {"key":"server.additionalArguments","label":"Additional Arguments","type":"CommandLine","defaultValue":"","group":"Launch"}
+  ],
+  "ports":[{"id":"game-query","name":"Shared Game and A2S Port","protocol":"udp","configField":"network.port","required":true},{"id":"rcon","name":"Source RCON Port","protocol":"tcp","configField":"network.port","required":false,"openExternally":false}],
+  "backupTargets":[{"key":"config","label":"Nuclear Dawn Configuration","path":"nucleardawn\\cfg","type":"directory","required":true},{"key":"maps","label":"Custom Maps","path":"nucleardawn\\maps","type":"directory"}],"addons":[]
+}
